@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="가상의 대학생 양성주의 레트로 RPG 진로 포트폴리오">
+<title>성주's Career RPG — Portfolio</title>
+<style>
+:root{
+ --bg:#f8f1d9;--surface:#fff9e8;--surface2:#e9e1bd;--ink:#292b42;--muted:#62647a;
+ --primary:#6754a5;--primary2:#a999db;--green:#4e936c;--yellow:#f1c95b;--pink:#eaa6bb;
+ --border:#34334c;--shadow:5px 5px 0 #34334c;--pixel: "Courier New",monospace;
+}
+[data-theme="dark"]{
+ --bg:#1d1d30;--surface:#292941;--surface2:#363653;--ink:#f7efce;--muted:#c1bdd7;
+ --primary:#b5a2f1;--primary2:#7466a8;--green:#79c59a;--yellow:#f1d071;--pink:#e99bb8;
+ --border:#111120;--shadow:5px 5px 0 #111120;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--pixel),"Noto Sans KR",sans-serif;line-height:1.7;font-size:15px;transition:background .15s,color .15s}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px dashed var(--yellow);outline-offset:4px}
+.wrap{max-width:1080px;width:calc(100% - 34px);margin:auto}
+.pixel-box{background:var(--surface);border:3px solid var(--border);box-shadow:var(--shadow);border-radius:0}
+.pixel-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--primary);color:#fff;border:3px solid var(--border);box-shadow:3px 3px 0 var(--border);padding:10px 15px;font-weight:800;letter-spacing:.02em;border-radius:0;transition:transform .08s,box-shadow .08s}
+.pixel-btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--border)}
+.pixel-btn.secondary{background:var(--surface2);color:var(--ink)}
+.pixel-btn.gold{background:var(--yellow);color:#343047}
+.top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:3px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:66px;padding:10px 0}
+.logo{font-weight:900;font-size:17px;letter-spacing:-1px}.logo span{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:13px;flex-wrap:wrap;font-size:12px;font-weight:bold}
+.nav-links a:hover{color:var(--primary)}
+.hero{padding:34px 0 42px}
+.start-screen{background:var(--surface);border:4px solid var(--border);box-shadow:8px 8px 0 var(--border);padding:clamp(18px,4vw,36px);position:relative;overflow:hidden}
+.start-screen:before{content:"";position:absolute;inset:10px;border:2px dashed var(--primary2);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+.kicker{display:inline-block;background:var(--yellow);color:#343047;border:2px solid var(--border);padding:4px 8px;font-size:11px;font-weight:900}
+.title{font-size:clamp(29px,5vw,54px);line-height:1.2;margin:16px 0 12px;letter-spacing:-2px;text-shadow:2px 2px 0 var(--primary2)}
+.hero-copy{max-width:600px;color:var(--muted);font-size:14px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:22px}
+.avatar-room{display:flex;align-items:center;justify-content:center;min-height:250px;background:var(--surface2);border:3px solid var(--border);padding:12px;position:relative}
+.pixel-avatar{width:150px;height:155px;position:relative;image-rendering:pixelated;filter:drop-shadow(4px 4px 0 var(--border))}
+.pixel-avatar .hair{position:absolute;top:20px;left:28px;width:94px;height:45px;background:#483754;box-shadow:0 15px 0 #483754, -8px 12px 0 #483754, 8px 12px 0 #483754}
+.pixel-avatar .face{position:absolute;top:38px;left:38px;width:75px;height:72px;background:#ffd9a6;border:4px solid #34334c;box-shadow:0 0 0 4px #ffd9a6}
+.pixel-avatar .eye{position:absolute;top:26px;width:7px;height:9px;background:#34334c}.pixel-avatar .eye.left{left:15px}.pixel-avatar .eye.right{right:15px}
+.pixel-avatar .smile{position:absolute;bottom:13px;left:27px;width:16px;height:5px;background:#a85865}
+.pixel-avatar .body{position:absolute;top:112px;left:28px;width:95px;height:36px;background:#8271c2;border:4px solid #34334c;box-shadow:0 8px 0 #5a4c8d}
+.avatar-label{position:absolute;bottom:10px;left:10px;right:10px;text-align:center;font-size:11px;color:var(--muted);font-weight:bold}
+.hero-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:19px}
+.stat-chip{border:2px solid var(--border);background:var(--surface2);padding:5px 9px;font-size:11px;font-weight:bold}
+.section{padding:30px 0 42px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.section-heading h2{font-size:clamp(20px,3vw,27px);margin:0;letter-spacing:-1px}
+.section-heading .sub{color:var(--muted);font-size:11px}
+.heading-label{color:var(--primary);font-weight:900;font-size:11px;letter-spacing:1px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.card{padding:19px}
+.card h3{margin:0 0 10px;font-size:16px}
+.card p{margin:0;color:var(--muted);font-size:13px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+.info{background:var(--surface2);border:2px solid var(--border);padding:10px;font-size:12px}.info b{display:block;color:var(--primary);font-size:10px}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.skill{padding:15px;background:var(--surface);border:3px solid var(--border);box-shadow:3px 3px 0 var(--border)}
+.skill-top{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:bold}.skill-num{color:var(--primary)}
+.meter{height:14px;border:2px solid var(--border);margin:10px 0 7px;background:var(--surface2);padding:2px}
+.meter-fill{height:100%;width:var(--value);background:repeating-linear-gradient(90deg,var(--green) 0 10px,transparent 10px 12px)}
+.skill small{font-size:10px;color:var(--muted)}
+.quest-list{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.quest{padding:17px;border:3px solid var(--border);background:var(--surface);box-shadow:4px 4px 0 var(--border);display:flex;flex-direction:column;gap:10px}
+.quest-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.quest-title h3{font-size:15px;margin:0}.badge{font-size:10px;background:var(--yellow);color:#393147;border:2px solid var(--border);padding:3px 6px;font-weight:bold;white-space:nowrap}
+.quest p{margin:0;color:var(--muted);font-size:12px}.reward{font-size:11px;color:var(--green);font-weight:bold}.quest-progress{height:13px;border:2px solid var(--border);background:var(--surface2);padding:2px}.quest-progress span{display:block;height:100%;background:var(--primary2);width:var(--progress)}
+.level-panel{display:grid;grid-template-columns:100px 1fr;gap:15px;align-items:center;padding:17px;background:var(--surface2);border:3px solid var(--border);margin-top:16px}
+.level-icon{height:86px;display:grid;place-items:center;background:var(--yellow);border:3px solid var(--border);font-size:24px;font-weight:900;color:#393147}
+.level-panel h3{margin:0;font-size:15px}.level-panel p{margin:4px 0;color:var(--muted);font-size:12px}.xpbar{height:16px;border:2px solid var(--border);background:var(--surface);padding:2px;margin-top:8px}.xpbar i{display:block;width:62%;height:100%;background:var(--green)}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.project{overflow:hidden;display:flex;flex-direction:column;background:var(--surface);border:3px solid var(--border);box-shadow:4px 4px 0 var(--border)}
+.project-banner{height:90px;display:grid;place-items:center;font-size:27px;background:var(--primary2);color:#fff;text-shadow:2px 2px 0 var(--border)}.project:nth-child(2) .project-banner{background:var(--pink);color:#473447}.project:nth-child(3) .project-banner{background:var(--green);color:#203e2e}
+.project-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}.project-body h3{margin:0;font-size:14px}.project-body p{margin:0;color:var(--muted);font-size:12px}.project-tags{display:flex;gap:5px;flex-wrap:wrap}.project-tags span{background:var(--surface2);border:1px solid var(--border);padding:3px 5px;font-size:9px}.project-body button{margin-top:auto;align-self:start}
+.activities{display:grid;gap:11px}.activity{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:13px;background:var(--surface);border:3px solid var(--border)}.activity time{color:var(--primary);font-size:11px;font-weight:bold}.activity h3{margin:0;font-size:13px}.activity p{margin:3px 0 0;color:var(--muted);font-size:11px}
+.fun-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.letter-card,.quote-card{padding:20px;background:var(--surface);border:3px solid var(--border);box-shadow:4px 4px 0 var(--border)}
+.letter-card h3,.quote-card h3{margin:0 0 10px;font-size:15px}.letter-card p,.quote-card p{color:var(--muted);font-size:12px;margin:0 0 13px}
+.letter-content{display:none;margin-top:14px;background:var(--surface2);border:2px dashed var(--border);padding:15px;font-size:12px;color:var(--ink);white-space:pre-line}.letter-content.open{display:block}
+.quote-text{min-height:66px;font-size:14px!important;color:var(--ink)!important;font-weight:bold}.quote-author{color:var(--primary);font-size:11px;font-weight:bold}
+.contact-panel{background:var(--primary);color:#fff;padding:24px;border:4px solid var(--border);box-shadow:6px 6px 0 var(--border);text-align:center}.contact-panel p{font-size:12px;opacity:.92}.contact-panel .pixel-btn{background:var(--yellow);color:#343047}
+.fiction{margin:24px 0 0;text-align:center;color:var(--muted);font-size:10px}.footer{padding:25px 0 35px;text-align:center;color:var(--muted);font-size:10px}
+.modal{position:fixed;inset:0;background:#0009;z-index:100;display:none;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.modal-box{max-width:650px;width:100%;max-height:85vh;overflow:auto;background:var(--surface);border:4px solid var(--border);box-shadow:8px 8px 0 var(--border);padding:20px}.modal-header{display:flex;justify-content:space-between;gap:10px;align-items:center}.modal-header h2{font-size:18px;margin:0}.modal-box p,.modal-box li{color:var(--muted);font-size:12px}.close{background:var(--yellow);color:#343047;border:2px solid var(--border);font-weight:bold;padding:6px 11px}
+@media(max-width:780px){.hero-grid{grid-template-columns:1fr}.avatar-room{min-height:205px}.about-grid{grid-template-columns:1fr}.skills{grid-template-columns:1fr 1fr}.projects{grid-template-columns:1fr 1fr}.nav{align-items:flex-start}.nav-links{justify-content:flex-end}.quest-list{grid-template-columns:1fr}}
+@media(max-width:520px){.wrap{width:calc(100% - 24px)}.nav{display:block}.nav-links{justify-content:flex-start;margin-top:8px;gap:9px}.nav-links a{font-size:10px}.title{font-size:30px}.hero{padding-top:20px}.start-screen{padding:18px}.skills,.projects,.fun-grid{grid-template-columns:1fr}.section{padding:23px 0 30px}.section-heading{align-items:flex-start;flex-direction:column}.activity{grid-template-columns:1fr;gap:3px}.level-panel{grid-template-columns:72px 1fr}.level-icon{height:72px}.hero-actions .pixel-btn{flex:1}.info-grid{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap nav">
+  <a class="logo" href="#start">SEONGJU<span>_RPG</span></a>
+  <nav class="nav-links" aria-label="Portfolio navigation">
+   <a href="#profile">PROFILE</a><a href="#stats">STATS</a><a href="#quests">QUEST</a><a href="#projects">PROJECT</a><a href="#memo">MEMO</a><button class="pixel-btn secondary" id="themeToggle" type="button" aria-label="테마 전환">☾ / ☀</button>
+  </nav>
+ </div>
+</header>
+<main>
+<section class="hero wrap" id="start">
+ <div class="start-screen">
+  <div class="hero-grid">
+   <div>
+    <span class="kicker">★ PLAYER 01 · CAREER RPG ★</span>
+    <h1 class="title">CAREER QUEST<br>START!</h1>
+    <p class="hero-copy">안녕하세요! 가상의 플레이어 <strong>양성주</strong>입니다.<br>경영학 지식과 호기심을 장착하고, 사용자에게 더 편리한 경험을 만드는 서비스 기획자로 성장하는 모험을 시작합니다.</p>
+    <div class="hero-actions"><a class="pixel-btn" href="#quests">▶ 게임 시작 / 퀘스트</a><a class="pixel-btn secondary" href="#profile">플레이어 정보</a></div>
+    <div class="hero-stats"><span class="stat-chip">CLASS : 서비스 기획자 지망</span><span class="stat-chip">LV. 03</span><span class="stat-chip">EXP 62%</span></div>
+   </div>
+   <div class="avatar-room" aria-label="픽셀 스타일 가상 캐릭터">
+    <div class="pixel-avatar" aria-hidden="true"><div class="hair"></div><div class="face"><i class="eye left"></i><i class="eye right"></i><i class="smile"></i></div><div class="body"></div></div>
+    <div class="avatar-label">PLAYER : YANG SEONGJU · 가상 캐릭터</div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="section wrap" id="profile">
+ <div class="section-heading"><div><div class="heading-label">PLAYER PROFILE</div><h2>플레이어 소개</h2></div><span class="sub">내 캐릭터 정보를 확인하세요.</span></div>
+ <div class="about-grid">
+  <article class="pixel-box card"><h3>▣ About Player</h3><p>경영학을 공부하며 고객과 시장을 이해하는 방법을 배우고 있습니다. 작은 불편을 발견하고 해결 아이디어로 바꾸는 일에 흥미가 있습니다. 팀원들과 협력해 기획을 구체화하고, 쉽고 직관적인 서비스 경험을 만드는 것이 목표입니다.</p></article>
+  <article class="pixel-box card"><h3>▣ Character Info</h3><div class="info-grid"><div class="info"><b>NAME</b>양성주 (가상)</div><div class="info"><b>UNIVERSITY</b>가톨릭대학교</div><div class="info"><b>MAJOR</b>경영학과</div><div class="info"><b>CAREER GOAL</b>토스 서비스 기획</div></div></article>
+ </div>
+</section>
+<section class="section wrap" id="stats">
+ <div class="section-heading"><div><div class="heading-label">PLAYER ABILITY</div><h2>능력치 / 스킬</h2></div><span class="sub">경험을 통해 성장 중인 스탯 (가상)</span></div>
+ <div class="skills">
+  <div class="skill"><div class="skill-top"><span>문제 분석</span><span class="skill-num">LV 72</span></div><div class="meter"><div class="meter-fill" style="--value:72%"></div></div><small>관찰 · 문제 정의 · 리서치</small></div>
+  <div class="skill"><div class="skill-top"><span>기획력</span><span class="skill-num">LV 78</span></div><div class="meter"><div class="meter-fill" style="--value:78%"></div></div><small>아이디어 · 구조화 · 개선</small></div>
+  <div class="skill"><div class="skill-top"><span>협업</span><span class="skill-num">LV 85</span></div><div class="meter"><div class="meter-fill" style="--value:85%"></div></div><small>소통 · 역할 분담 · 피드백</small></div>
+  <div class="skill"><div class="skill-top"><span>자료 전달</span><span class="skill-num">LV 68</span></div><div class="meter"><div class="meter-fill" style="--value:68%"></div></div><small>문서 · 발표 · 시각화</small></div>
+ </div>
+</section>
+<section class="section wrap" id="quests">
+ <div class="section-heading"><div><div class="heading-label">MAIN QUEST & LEVEL UP</div><h2>진로 퀘스트</h2></div><span class="sub">목표를 완료하면 다음 레벨로!</span></div>
+ <div class="quest-list">
+  <article class="quest"><div class="quest-title"><h3>Q1. 서비스 기획 기초 다지기</h3><span class="badge">진행 중</span></div><p>경영·마케팅·서비스 관련 수업을 정리하고 UX 기초와 사용자 관점의 문제 정의를 학습한다.</p><div class="quest-progress"><span style="--progress:70%"></span></div><span class="reward">REWARD : +120 EXP · 기획 기초 스킬</span></article>
+  <article class="quest"><div class="quest-title"><h3>Q2. 실무 경험 얻기</h3><span class="badge">NEXT</span></div><p>인턴십과 팀 프로젝트에 참여해 리서치부터 개선안 제안까지 실제 업무 흐름을 경험한다.</p><div class="quest-progress"><span style="--progress:35%"></span></div><span class="reward">REWARD : +250 EXP · 실무 경험</span></article>
+  <article class="quest"><div class="quest-title"><h3>Q3. 포트폴리오 완성하기</h3><span class="badge">LOCKED</span></div><p>프로젝트 과정과 결과, 배운 점을 정리해 나의 문제 해결 방식을 보여주는 포트폴리오를 만든다.</p><div class="quest-progress"><span style="--progress:20%"></span></div><span class="reward">REWARD : +300 EXP · 포트폴리오 배지</span></article>
+  <article class="quest"><div class="quest-title"><h3>FINAL. 토스 서비스 기획 도전</h3><span class="badge">GOAL</span></div><p>사용자 중심의 서비스 기획 역량을 키워 토스에서 쉽고 편리한 금융 경험을 만드는 데 기여한다.</p><div class="quest-progress"><span style="--progress:12%"></span></div><span class="reward">REWARD : LEVEL UP · CAREER START</span></article>
+ </div>
+ <div class="level-panel"><div class="level-icon">LV.03</div><div><h3>서비스 기획자 지망생</h3><p>다음 레벨까지 EXP를 모으는 중! 배우고, 시도하고, 기록하면서 성장해요.</p><div class="xpbar"><i></i></div><small>EXP 620 / 1000</small></div></div>
+</section>
+<section class="section wrap" id="projects">
+ <div class="section-heading"><div><div class="heading-label">SIDE QUEST LOG</div><h2>프로젝트 로그</h2></div><span class="sub">경험을 통해 획득한 아이템</span></div>
+ <div class="projects">
+  <article class="project"><div class="project-banner">[ ₩ ]</div><div class="project-body"><h3>대학생 금융 습관 만들기</h3><p>소비 기록과 목표 설정을 쉽게 도와주는 금융 습관 서비스 아이디어.</p><div class="project-tags"><span>사용자 조사</span><span>서비스 기획</span><span>금융 UX</span></div><button class="pixel-btn secondary project-detail" data-id="0">아이템 상세 확인</button></div></article>
+  <article class="project"><div class="project-banner">[ M ]</div><div class="project-body"><h3>무신사 인턴 경험 개선</h3><p>상품 탐색과 비교 과정의 고객 경험을 개선하는 아이디어를 정리한 가상 인턴 프로젝트.</p><div class="project-tags"><span>가상 인턴</span><span>리서치</span><span>고객 경험</span></div><button class="pixel-btn secondary project-detail" data-id="1">아이템 상세 확인</button></div></article>
+  <article class="project"><div class="project-banner">[ ♥ ]</div><div class="project-body"><h3>건강한 일상 연결 아이디어</h3><p>보건복지부 주관 아이디어 공모전을 가정한 생활 습관 챌린지.</p><div class="project-tags"><span>가상 공모전</span><span>아이디어</span><span>사회 문제</span></div><button class="pixel-btn secondary project-detail" data-id="2">아이템 상세 확인</button></div></article>
+ </div>
+</section>
+<section class="section wrap" id="activities">
+ <div class="section-heading"><div><div class="heading-label">ACHIEVEMENT LOG</div><h2>활동 기록</h2></div><span class="sub">경험치 기록 (전부 가상)</span></div>
+ <div class="activities">
+  <div class="activity"><time>2026 · 가상</time><div><h3>보건복지부 주관 아이디어 공모전 참가 설정</h3><p>생활 건강 문제를 주제로 아이디어 발굴 및 발표 자료 구성.</p></div></div>
+  <div class="activity"><time>2026 · 가상</time><div><h3>무신사 인턴십 설정</h3><p>고객 탐색 흐름 리서치, 서비스 개선 제안 업무를 경험했다고 설정.</p></div></div>
+  <div class="activity"><time>2025–2026 · 가상</time><div><h3>경영학과 프로젝트 활동</h3><p>시장 조사, 아이디어 정리, 팀 발표 과정에서 협업 역량을 키움.</p></div></div>
+  <div class="activity"><time>2024–현재 · 가상</time><div><h3>가톨릭대학교 경영학과 재학 설정</h3><p>경영학 기초와 마케팅·서비스 관련 과목을 학습 중.</p></div></div>
+ </div>
+</section>
+<section class="section wrap" id="memo">
+ <div class="section-heading"><div><div class="heading-label">SAVE POINT</div><h2>마음 보관함</h2></div><span class="sub">응원과 영감을 저장해두기</span></div>
+ <div class="fun-grid">
+  <article class="letter-card"><h3>✉ 미래의 나에게 보내는 편지</h3><p>지금의 마음과 미래의 목표를 확인해 보세요.</p><button class="pixel-btn gold" id="letterBtn" type="button">편지 열기</button><div class="letter-content" id="letterContent">미래의 성주에게,
+
+지금은 아직 배워야 할 것도 많고 도전이 조금 두렵기도 하지만, 작은 경험을 쌓으며 나만의 속도로 성장하고 있어.
+
+결과만 바라보기보다, 사람들의 불편을 발견하고 해결하려 노력했던 과정을 잊지 말자. 실패해도 다시 시도하고, 주변 사람들과 함께 배우는 마음을 지켜줘.
+
+언젠가 토스에서 사용자에게 꼭 필요한 경험을 만드는 기획자가 되길 바라. 지금의 내가 너를 응원할게!
+
+— 과거의 성주가 (가상의 편지)</div></article>
+  <article class="quote-card"><h3>☀ 오늘의 명언</h3><p>잠시 멈춰서 마음에 힘이 되는 문장을 만나보세요.</p><p class="quote-text" id="quoteText">“작은 진전도 앞으로 나아가는 것이다.”</p><span class="quote-author" id="quoteAuthor">— 오늘의 응원 문장</span><div style="margin-top:15px"><button class="pixel-btn" id="quoteBtn" type="button">새 명언 받기</button></div></article>
+ </div>
+</section>
+<section class="section wrap" id="contact">
+ <div class="contact-panel"><h2>QUEST COMPLETE? LET'S CONNECT!</h2><p>새로운 경험과 협업을 통해 함께 성장할 기회를 기다립니다.</p><a class="pixel-btn" href="mailto:seoha@example.com">✉ seoha@example.com</a></div>
+ <p class="fiction">※ 이 포트폴리오의 이름, 학력, 인턴십, 프로젝트, 공모전, 활동, 역량 수치 및 목표는 모두 게임 콘셉트를 위한 가상의 설정입니다.</p>
+</section>
+</main>
+<footer class="footer wrap">© 2026 SEONGJU CAREER RPG · GITHUB READY · ONE HTML FILE</footer>
+<div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><div class="modal-header"><h2 id="modalTitle">퀘스트 아이템 상세</h2><button class="close" id="modalClose" type="button">닫기 ✕</button></div><div id="modalContent"></div></div></div>
+<script>
+// Theme toggle: remember the player's preferred display mode in this browser.
+const themeButton=document.getElementById('themeToggle');
+const savedTheme=localStorage.getItem('career-rpg-theme');
+if(savedTheme) document.documentElement.dataset.theme=savedTheme;	hemeButton.addEventListener('click',()=>{
+ const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+ document.documentElement.dataset.theme=next;localStorage.setItem('career-rpg-theme',next);
+});
+// Future letter toggle.
+const letterBtn=document.getElementById('letterBtn'), letterContent=document.getElementById('letterContent');
+letterBtn.addEventListener('click',()=>{const open=letterContent.classList.toggle('open');letterBtn.textContent=open?'편지 닫기':'편지 열기';letterBtn.setAttribute('aria-expanded',String(open));});
+// Random quote selector: do not repeat the immediately previous quote.
+const quotes=[
+ ['“작은 진전도 앞으로 나아가는 것이다.”','오늘의 응원 문장'],
+ ['“완벽한 준비보다 작은 시작이 더 큰 변화를 만든다.”','오늘의 응원 문장'],
+ ['“배움은 경험을 만나면 실력이 된다.”','오늘의 응원 문장'],
+ ['“한 번의 시도는 다음 도전을 위한 지도다.”','오늘의 응원 문장'],
+ ['“나만의 속도로 가도, 멈추지 않으면 괜찮다.”','오늘의 응원 문장'],
+ ['“좋은 질문은 좋은 해결책의 시작이다.”','오늘의 응원 문장'],
+ ['“오늘의 호기심이 내일의 가능성을 연다.”','오늘의 응원 문장']
+];let previous=-1;
+document.getElementById('quoteBtn').addEventListener('click',()=>{let n;do{n=Math.floor(Math.random()*quotes.length)}while(n===previous);previous=n;document.getElementById('quoteText').textContent=quotes[n][0];document.getElementById('quoteAuthor').textContent='— '+quotes[n][1];});
+// Project detail dialog.
+const projectData=[
+ {title:'대학생 금융 습관 만들기',body:`<p><b>문제 발견:</b> 금융 관리가 낯설고 어렵게 느껴져 소비 기록을 꾸준히 하기 힘든 대학생을 가상 사용자로 설정했습니다.</p><p><b>아이디어:</b> 간단한 지출 기록, 주간 소비 요약, 작은 저축 목표를 통해 금융 습관을 만드는 서비스를 제안합니다.</p><ul><li>하루 소비 간단 기록</li><li>쉬운 문장으로 주간 리포트 확인</li><li>저축 목표와 달성률 보기</li></ul><p><b>획득 스킬:</b> 문제 정의 · 서비스 기획 · 금융 UX (가상 프로젝트)</p>`},
+ {title:'무신사 인턴 경험 개선',body:`<p><b>문제 발견:</b> 상품이 많을수록 원하는 스타일을 찾기 어렵고 상품 비교에 시간이 걸릴 수 있다는 가상 가설을 세웠습니다.</p><p><b>개선 제안:</b> 취향 필터 안내, 핏·소재·후기 핵심 정보 요약, 저장 상품 스타일별 분류를 제안합니다.</p><p><b>담당 역할:</b> 고객 탐색 흐름 정리, 리서치 보조, 개선 아이디어 문서화로 설정한 가상 인턴 프로젝트입니다.</p>`},
+ {title:'건강한 일상 연결 아이디어',body:`<p><b>주제:</b> 보건복지부 주관 아이디어 공모전을 가정한 건강관리 참여 아이디어입니다.</p><p><b>아이디어:</b> 친구 또는 소규모 그룹이 함께 일상 습관 목표를 정하고 응원하는 '하루 한 걸음 챌린지'를 제안합니다.</p><ul><li>개인 주간 목표 설정</li><li>간단한 실천 체크와 응원</li><li>달성 기록을 통한 지속 참여</li></ul><p><b>역할:</b> 아이디어 발굴, 서비스 구성, 발표 스토리 작성. 참가 및 수상 이력은 모두 가상입니다.</p>`}
+];
+const modal=document.getElementById('projectModal'),modalTitle=document.getElementById('modalTitle'),modalContent=document.getElementById('modalContent');
+function closeModal(){modal.classList.remove('show');document.body.style.overflow='';}
+document.querySelectorAll('.project-detail').forEach(btn=>btn.addEventListener('click',()=>{const item=projectData[Number(btn.dataset.id)];modalTitle.textContent=item.title;modalContent.innerHTML=item.body;modal.classList.add('show');document.body.style.overflow='hidden';document.getElementById('modalClose').focus();}));
+document.getElementById('modalClose').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+</body>
+</html>
